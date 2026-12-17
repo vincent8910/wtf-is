@@ -613,7 +613,7 @@
 |------|:------:|------|
 | [基礎概念類](ai-ml/README.md#基礎概念類) | 10 | AI、機器學習、深度學習、神經網路⋯⋯ |
 | [技術方法類](ai-ml/README.md#技術方法類) | 8 | 監督式學習、NLP、電腦視覺、分類⋯⋯ |
-| [模型與應用類](ai-ml/README.md#模型與應用類) | 27 | LLM、GPT、Transformer、RAG、MCP、DeepSeek、Vibe Coding、Context Compaction⋯⋯ |
+| [模型與應用類](ai-ml/README.md#模型與應用類) | 28 | LLM、GPT、Transformer、RAG、MCP、DeepSeek、Vibe Coding、Context Compaction⋯⋯ |
 | [AI Agent 與協作類](ai-ml/README.md#ai-agent-與協作類) | 13 | AI Sandbox、Multi-Agent System、A2A、Agent Memory、Agent Identity、Agent Permissions、Agent Anomaly Detection、Unintended Agent Action、Human-in-the-Loop、Shared Agent Session、Zero Trust AI Agent⋯⋯ |
 | [指標與問題類](ai-ml/README.md#指標與問題類) | 13 | Agent Evaluation、Behavioral Evaluation、過擬合、偏差、幻覺、Slop、Shadow AI⋯⋯ |
 

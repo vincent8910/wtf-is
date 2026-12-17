@@ -29,13 +29,13 @@
 
 ## 大綱
 
-> 共收錄 **71 個** AI / 機器學習術語，點擊分類名稱直接跳轉。
+> 共收錄 **72 個** AI / 機器學習術語，點擊分類名稱直接跳轉。
 
 | 分類 | 術語數 | 說明 |
 |------|:------:|------|
 | [基礎概念類](#基礎概念類) | 10 | AI、機器學習、深度學習、神經網路⋯⋯ |
 | [技術方法類](#技術方法類) | 8 | 監督式學習、NLP、電腦視覺、分類⋯⋯ |
-| [模型與應用類](#模型與應用類) | 27 | LLM、GPT、Transformer、RAG、MCP、Computer Use、Agent Plugin、Progressive Discovery、Model Routing⋯⋯ |
+| [模型與應用類](#模型與應用類) | 28 | LLM、GPT、Transformer、RAG、MCP、Computer Use、Agent Plugin、Progressive Discovery、Model Routing⋯⋯ |
 | [AI Agent 與協作類](#ai-agent-與協作類) | 13 | AI Sandbox、Multi-Agent System、A2A、Agent Memory、Agent Identity、Agent Permissions、Risk-based Tool Approval、Agent Anomaly Detection、Unintended Agent Action、Human-in-the-Loop、Content Exclusion、Zero Trust AI Agent⋯⋯ |
 | [指標與問題類](#指標與問題類) | 13 | Agent Evaluation、Behavioral Evaluation、Safety Case、過擬合、偏差、幻覺、Slop、Shadow AI⋯⋯ |
 
