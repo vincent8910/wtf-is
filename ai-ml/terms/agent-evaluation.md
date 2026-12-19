@@ -28,6 +28,12 @@
 
 評估 Agent 時，還要把 **Harness 一起寫進實驗條件**。同一個模型在不同工具、上下文壓縮、重試、隔離環境與預算下，可能得到完全不同的結果；若只報模型名稱和最後答案，其他人無法重現，也不能公平比較。至少應記錄：模型與版本、Harness／工具介面、可用 turn／token／時間預算、重試規則、資料版本、評分規則，以及是否有人工或安全閘門。
 
+### 評估人是否跟得上 Agent 的重要決策
+
+Agent 評估也可以檢查「人有沒有看懂 Agent 做了哪些關鍵選擇」，而不只是 Agent 有沒有交出正確結果。OpenAI 於 2026 年 12 月 18 日公開的一項內部研究，調查研究人員能否辨認 Codex 在近期工作階段做過的研究設計決策；對受訪者認為最重要的決策，答對率為 51%。這是單一公司的內部研究，不代表其他團隊，但提醒我們：人覺得自己有在監督，不等於真的知道 Agent 改了什麼。
+
+實務上，可抽查高影響決策：Agent 是否清楚揭露變更、負責人能否說明它做了什麼及為何這樣做、錯誤決策是否容易回復，以及需要時是否在執行前先取得核准。把抽查結果、決策軌跡與責任人一併記錄；低風險的格式整理不必和可能改變實驗條件、資料範圍或正式資源的決策採用同一套審核強度。這是在評估人機監督是否有效，不是把所有操作都改成人工逐項批准。
+
 ### 把評分和修正分成兩個角色
 
 評估 Agent 的一種做法，是讓執行任務的 Agent 先提交結果，再由另一個 evaluator 依預先寫好的標準檢查；若不合格，只允許明確限制的一次或數次修正，之後重新評分。OpenAI Agents API 在 2026 年 12 月 14 日的公開測試版更新，提供了獨立 evaluator 與有限修正回合的例子：設定最多兩次迭代時，第一次需要修正後，Agent 可改一次並接受第二次檢查。這是特定 API 的測試版功能示例，不是所有 Agent 評估都必須採用的標準；實作時仍要記錄評分條件、迭代上限及每次修正的軌跡，避免 evaluator 與執行者共用同一份錯誤假設，或無限修改到「碰巧過關」。
@@ -80,7 +86,7 @@ OpenAI 在 2026 年 10 月 6 日分享 Ironclad 合作案例時，將複雜專�
 - 效率最佳化要看完整任務的成功率、成本、延遲與重試，不要只看單次模型呼叫的 token
 - 「能力評估分數變高，不代表回歸評估沒有退步；兩套題目要分開看。」
 
-**官方參考：** [OpenAI API Changelog：Agents API evaluator outcome（2026-12-14）](https://developers.openai.com/api/docs/changelog) · [OpenAI：GPT‑6 Cyber system card（2026-11-05）](https://deploymentsafety.openai.com/gpt-6-cyber) · [OpenAI：Advancing computer use with Ironclad（2026-10-06）](https://openai.com/index/advancing-computer-use-with-ironclad/) · [OpenAI：A model guide for the GPT-6 family（2026-10-02）](https://openai.com/index/practical-guide-building-gpt-6/) · [GitHub：10 technical talks I’m excited about at GitHub Universe 2026（2026-10-01）](https://github.blog/news-insights/company-news/10-technical-talks-im-excited-about-at-github-universe-2026) · [GitHub Changelog：Agentic CLI customizations now in the usage metrics API（2026-09-17）](https://github.blog/changelog/2026-09-17-agentic-cli-customizations-now-in-the-usage-metrics-api) · [GitHub Changelog：Auto-resolution and analysis updates in Copilot code review（2026-09-11）](https://github.blog/changelog/2026-09-11-auto-resolution-and-analysis-updates-in-copilot-code-review/) · [Anthropic：Partnering with Accenture on embedded evaluation（2026-09-18）](https://www.anthropic.com/news/accenture-embedded-evaluation) · [GitHub：How we make AI coding more cost efficient without sacrificing task quality（2026-09-02）](https://github.blog/ai-and-ml/github-copilot/how-we-make-ai-coding-more-cost-efficient-without-sacrificing-task-quality/)
+**官方參考：** [OpenAI：Staying in the loop: Measuring human oversight of agent-mediated AI research（2026-12-18）](https://openai.com/index/human-oversight-of-ai-research/) · [OpenAI API Changelog：Agents API evaluator outcome（2026-12-14）](https://developers.openai.com/api/docs/changelog) · [OpenAI：GPT‑6 Cyber system card（2026-11-05）](https://deploymentsafety.openai.com/gpt-6-cyber) · [OpenAI：Advancing computer use with Ironclad（2026-10-06）](https://openai.com/index/advancing-computer-use-with-ironclad/) · [OpenAI：A model guide for the GPT-6 family（2026-10-02）](https://openai.com/index/practical-guide-building-gpt-6/) · [GitHub：10 technical talks I’m excited about at GitHub Universe 2026（2026-10-01）](https://github.blog/news-insights/company-news/10-technical-talks-im-excited-about-at-github-universe-2026) · [GitHub Changelog：Agentic CLI customizations now in the usage metrics API（2026-09-17）](https://github.blog/changelog/2026-09-17-agentic-cli-customizations-now-in-the-usage-metrics-api) · [GitHub Changelog：Auto-resolution and analysis updates in Copilot code review（2026-09-11）](https://github.blog/changelog/2026-09-11-auto-resolution-and-analysis-updates-in-copilot-code-review/) · [Anthropic：Partnering with Accenture on embedded evaluation（2026-09-18）](https://www.anthropic.com/news/accenture-embedded-evaluation) · [GitHub：How we make AI coding more cost efficient without sacrificing task quality（2026-09-02）](https://github.blog/ai-and-ml/github-copilot/how-we-make-ai-coding-more-cost-efficient-without-sacrificing-task-quality/)
 
 相關： [Agentic（代理式）](agentic.md)、[AI Sandbox（AI 隔離環境）](ai-sandbox.md)、[AI Harness](../../software-engineering/terms/ai-harness.md)、[Guardrails（護欄）](guardrails.md)、[Accuracy（準確率）](accuracy.md)
 
